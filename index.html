@@ -297,6 +297,117 @@ select.input{appearance:none;cursor:pointer;padding-right:32px;
 .today-v{font-size:14px;font-weight:700;text-align:right;min-width:0}
 .gcell.rest{background:var(--line);border-color:var(--line)}
 
+/* ── workout focus mode ── */
+.focus{min-height:calc(100dvh - 190px);display:flex;flex-direction:column;
+  background:linear-gradient(160deg,#171B21 0%,#0E1114 60%);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-2)}
+.focus.work{border-color:var(--accent-line)}
+.focus.rest{border-color:rgba(139,155,255,.28)}
+.focus-top{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.focus-phase{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
+.focus.work .focus-phase{color:var(--accent)}
+.focus.rest .focus-phase{color:var(--night)}
+.focus-exit{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--card-2);
+  border:1px solid var(--line);color:var(--text-3);font-size:13px;cursor:pointer;line-height:1;
+  transition:all .18s var(--ease)}
+.focus-exit:hover{color:var(--text);border-color:var(--line-2)}
+.focus-mid{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:12px 0}
+.focus-visual{display:flex;justify-content:center}
+.pose{width:158px;height:158px;display:block;touch-action:none;cursor:grab}
+.pose:active{cursor:grabbing}
+.pose-wrap{text-align:center;user-select:none}
+.pose-body{width:112px;height:auto;display:block;opacity:.95}
+.pose-body .fig-lab{display:none}
+.pose-cols{display:flex;align-items:center;justify-content:center;gap:14px}
+.pose-body-wrap{text-align:center}
+.pose-body-cap{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-3);margin-top:4px}
+.how-chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 0}
+.how-chip{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);
+  color:var(--text-2)}
+.info-how{font-size:11px;font-weight:700;color:var(--text-3);margin-top:4px;letter-spacing:.04em}
+.pose .bn{stroke:var(--text-2);stroke-linecap:round;fill:none}
+.pose .hd{fill:var(--text-2)}
+.pose .gnd{fill:rgba(255,255,255,.045)}
+.pose .bell circle{fill:var(--accent)}
+.pose .bell path{fill:none;stroke:var(--accent);stroke-linecap:round}
+.focus.rest .pose .bell circle{fill:var(--night)}
+.focus.rest .pose .bell path{stroke:var(--night)}
+.pose-step{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--text-3);margin-top:2px}
+.focus.work .pose-step{color:var(--accent)}
+.focus.rest .pose-step{color:var(--night)}
+.pose-hint{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-3);opacity:.6;margin-top:3px}
+.focus-info{width:100%;text-align:center;min-width:0}
+.focus-ex{font-size:clamp(19px,5.5vw,26px);font-weight:800;letter-spacing:-.03em}
+.focus-time{font-size:clamp(54px,19vw,88px);font-weight:800;letter-spacing:-.06em;line-height:1;
+  margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.focus.work .focus-time{color:var(--accent)}
+.focus.rest .focus-time{color:var(--night)}
+.focus.done .focus-time,.focus.done .focus-ex{color:var(--accent)}
+.focus-cues{list-style:none;margin:12px auto 0;display:flex;flex-direction:column;gap:8px;
+  text-align:left;max-width:330px}
+.focus-cues li{font-size:13px;color:var(--text-2);font-weight:500;padding-left:16px;position:relative;line-height:1.5}
+.focus-cues li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;
+  background:var(--accent)}
+.focus.rest .focus-cues li::before{background:var(--night)}
+.focus-next{font-size:12.5px;font-weight:600;color:var(--text-3);margin-top:11px}
+.focus-foot{flex:0 0 auto}
+.mv-strip{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:14px}
+.mv-chip{font-size:10px;font-weight:700;padding:5px 10px;border-radius:var(--r-full);cursor:pointer;
+  background:var(--card-2);border:1px solid var(--line);color:var(--text-3);transition:all .2s var(--ease)}
+.mv-chip:hover{border-color:var(--line-2);color:var(--text-2)}
+.mv-chip:active{transform:scale(.95)}
+.mv-chip.did{color:var(--text-2);border-color:var(--line-2)}
+.mv-chip.now{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.focus.rest .mv-chip.now{background:rgba(139,155,255,.12);border-color:rgba(139,155,255,.32);color:var(--night)}
+.focus.rest .track .fill{background:var(--night)}
+@media(min-width:760px){
+  .focus{padding:26px 30px}
+  .focus-mid{flex-direction:row;gap:34px;align-items:center}
+  .focus-visual{flex:0 0 auto}
+  .pose{width:238px;height:238px}
+  .focus-info{text-align:left;flex:1}
+  .pose-body{width:132px}
+  .how-chips{justify-content:flex-start}
+  .focus-cues{margin-left:0;margin-right:0}
+}
+@media(max-height:680px){.pose{width:118px;height:118px}.focus-cues{margin-top:8px}
+  .pose-body{width:88px}.pose-body-cap{display:none}}
+
+/* kettlebell circuit timer */
+.kb-timer{text-align:center;padding:4px 0 2px}
+.kb-phase{font-size:10.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--text-3);transition:color .3s var(--ease)}
+.kb-ex{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-top:6px;min-height:24px}
+.kb-time{font-size:clamp(56px,19vw,84px);font-weight:800;letter-spacing:-.055em;line-height:1;
+  margin:8px 0 14px;font-variant-numeric:tabular-nums;transition:color .3s var(--ease)}
+.kb-next{font-size:12.5px;font-weight:600;color:var(--text-3);margin-top:10px;min-height:18px}
+.kb-total{display:flex;align-items:baseline;justify-content:space-between;
+  margin:16px 0 7px;padding-top:14px;border-top:1px solid var(--line)}
+.kb-total span:first-child{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.kb-total-of{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+/* work vs rest read instantly, without looking at the words */
+.kb-timer.work .kb-phase,.kb-timer.work .kb-time{color:var(--accent)}
+.kb-timer.work #kbSegFill{background:linear-gradient(90deg,var(--accent-deep),var(--accent))}
+.kb-timer.rest .kb-phase,.kb-timer.rest .kb-time{color:var(--night)}
+.kb-timer.rest #kbSegFill{background:var(--night)}
+.kb-timer.done .kb-time,.kb-timer.done .kb-ex{color:var(--accent)}
+.kb-ctl{display:flex;gap:9px;margin-top:16px}
+.kb-ctl .ctl-ico{flex:0 0 auto;padding:12px 13px;display:grid;place-items:center}
+.kb-ctl .ctl-ico svg{width:17px;height:17px;stroke:currentColor;stroke-width:2.2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.kb-ctl .btn{flex:1}
+.kb-note{font-size:12.5px;color:var(--text-3);font-weight:500;line-height:1.6;margin-top:2px}
+.kb-video{display:flex;align-items:center;gap:9px;margin-top:12px}
+.kb-video .btn{flex:1}
+.link-sm{font-size:12px;font-weight:700;color:var(--text-3);background:none;border:none;cursor:pointer;
+  padding:6px 4px;transition:color .18s var(--ease);white-space:nowrap}
+.link-sm:hover{color:var(--accent)}
+
 /* ═══════════════════════════════════════════════════════
    SHIFT BADGES
    ═══════════════════════════════════════════════════════ */
@@ -693,6 +804,63 @@ select.input{appearance:none;cursor:pointer;padding-right:32px;
   </div>
 </div>
 
+<div class="modal hidden" id="kbInfoModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>What it works</h3>
+      <p>Eight moves covering push, pull, legs, arms and core. Here is the job each one does.</p>
+    </div>
+    <div class="kb-figure">
+      <div class="fig-name" id="kbFigName">Kettlebell swing</div>
+      <svg id="kbBody" class="bodymap" viewBox="0 0 220 158" aria-hidden="true">
+        <!-- ── FRONT ── -->
+        <circle class="nt" cx="55" cy="12" r="8"/>
+        <rect class="nt" x="51" y="18" width="8" height="6" rx="2.5"/>
+        <ellipse class="m" data-m="shoulders" cx="39" cy="32" rx="8.5" ry="7"/>
+        <ellipse class="m" data-m="shoulders" cx="71" cy="32" rx="8.5" ry="7"/>
+        <path class="m" data-m="chest" d="M45 27h9v15c-6 2-9-1-9-5z"/>
+        <path class="m" data-m="chest" d="M65 27h-9v15c6 2 9-1 9-5z"/>
+        <ellipse class="m" data-m="obliques" cx="45" cy="53" rx="3.2" ry="10"/>
+        <ellipse class="m" data-m="obliques" cx="65" cy="53" rx="3.2" ry="10"/>
+        <rect class="m" data-m="abs" x="48.5" y="44" width="13" height="21" rx="3"/>
+        <ellipse class="m" data-m="biceps" cx="34" cy="47" rx="5" ry="10"/>
+        <ellipse class="m" data-m="biceps" cx="76" cy="47" rx="5" ry="10"/>
+        <ellipse class="m" data-m="forearms" cx="32" cy="67" rx="4.5" ry="11"/>
+        <ellipse class="m" data-m="forearms" cx="78" cy="67" rx="4.5" ry="11"/>
+        <rect class="nt" x="46" y="66" width="18" height="8" rx="3"/>
+        <ellipse class="m" data-m="adductors" cx="55" cy="88" rx="3.4" ry="13"/>
+        <ellipse class="m" data-m="quads" cx="48" cy="92" rx="6.8" ry="18"/>
+        <ellipse class="m" data-m="quads" cx="62" cy="92" rx="6.8" ry="18"/>
+        <ellipse class="nt" cx="48" cy="126" rx="5" ry="15"/>
+        <ellipse class="nt" cx="62" cy="126" rx="5" ry="15"/>
+        <text class="fig-lab" x="55" y="154" text-anchor="middle">FRONT</text>
+        <!-- ── BACK ── -->
+        <circle class="nt" cx="165" cy="12" r="8"/>
+        <rect class="nt" x="161" y="18" width="8" height="6" rx="2.5"/>
+        <ellipse class="m" data-m="shoulders" cx="149" cy="32" rx="8.5" ry="7"/>
+        <ellipse class="m" data-m="shoulders" cx="181" cy="32" rx="8.5" ry="7"/>
+        <path class="m" data-m="upperback" d="M155 25h20l-4 18h-12z"/>
+        <path class="m" data-m="lats" d="M155 42l-6 16 10-4V42z"/>
+        <path class="m" data-m="lats" d="M175 42l6 16-10-4V42z"/>
+        <rect class="m" data-m="lowerback" x="159" y="54" width="12" height="11" rx="3"/>
+        <ellipse class="m" data-m="triceps" cx="144" cy="47" rx="5" ry="10"/>
+        <ellipse class="m" data-m="triceps" cx="186" cy="47" rx="5" ry="10"/>
+        <ellipse class="m" data-m="forearms" cx="142" cy="67" rx="4.5" ry="11"/>
+        <ellipse class="m" data-m="forearms" cx="188" cy="67" rx="4.5" ry="11"/>
+        <ellipse class="m" data-m="glutes" cx="159" cy="72" rx="7.2" ry="7.5"/>
+        <ellipse class="m" data-m="glutes" cx="171" cy="72" rx="7.2" ry="7.5"/>
+        <ellipse class="m" data-m="hams" cx="158" cy="97" rx="6.8" ry="17"/>
+        <ellipse class="m" data-m="hams" cx="172" cy="97" rx="6.8" ry="17"/>
+        <ellipse class="nt" cx="158" cy="127" rx="5.2" ry="14"/>
+        <ellipse class="nt" cx="172" cy="127" rx="5.2" ry="14"/>
+        <text class="fig-lab" x="165" y="154" text-anchor="middle">BACK</text>
+      </svg>
+    </div>
+    <div class="modal-body modal-scroll" id="kbInfoBody"></div>
+    <div class="modal-foot"><button class="btn btn-ghost btn-block" id="kbInfoClose">Close</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <input type="file" accept="image/*" id="photoInput1" hidden>
 <input type="file" accept="image/*" id="photoInput2" hidden>
@@ -766,6 +934,64 @@ const DEFAULT_SESSIONS=[
 const TRAIN_CYCLE=["upper1","lower1","rest","upper2","lower2","rest"];
 const TRAIN_LEN=TRAIN_CYCLE.length;
 
+/* 20-minute at-home full body kettlebell circuit:
+   3 rounds × 6 moves, 40 sec work / 20 sec rest, 1 min between rounds. */
+const KB_MINUTES=20;
+const KB_ROUNDS=3, KB_WORK=30, KB_REST=15, KB_ROUND_REST=90;
+const KB_VIDEO_DEFAULT="https://www.youtube.com/watch?v=ptdB52ggDvo";
+const KETTLEBELL=[
+  {id:"kb_swing", grip:"Two hands", stance:"Standing", name:"Kettlebell swing", sets:"", reps:"30 sec", note:"hips not arms — snap and stand tall",
+   works:"Glutes · Hamstrings · Lower back · Core · Grip",
+   about:"A hip-hinge power move. The bell is thrown forward by snapping the hips, not lifted with the arms, so it trains the whole posterior chain and doubles as conditioning.",
+   cues:["Hinge at the hips, chest proud","Snap the hips to send it forward","Let it fall back, do not lower it"]},
+  {id:"kb_squat", grip:"Two hands", stance:"Standing", name:"Goblet squat",     sets:"", reps:"30 sec", note:"bell at chest, elbows inside knees",
+   works:"Quads · Glutes · Inner thigh · Upper back · Core",
+   about:"Holding the bell at your chest forces the upper back and core to brace while the legs do the work, which also keeps your squat upright and opens the hips.",
+   cues:["Bell tight to the chest","Sit down between your knees","Drive up through mid-foot"]},
+  {id:"kb_floor", grip:"One hand", stance:"Lying on your back", name:"Floor press",      sets:"", reps:"30 sec", note:"on your back, elbows to the floor",
+   works:"Chest · Triceps · Front delts",
+   about:"The chest movement of the circuit. Lying down stops you arching and shortens the range at the bottom, so it is kinder to the shoulders than a full bench press.",
+   cues:["Upper arms rest on the floor","Press straight up, wrist stacked","Pause an inch off the floor"]},
+  {id:"kb_row", grip:"One hand", stance:"Standing, hinged",   name:"Bent-over row",    sets:"", reps:"30 sec", note:"15 sec each side, flat back",
+   works:"Lats · Mid-back · Rear delts · Biceps · Grip",
+   about:"The pulling half of the circuit. Your back and biceps move the weight while the hinged position holds the hamstrings and lower back under tension throughout.",
+   cues:["Hinge to about 45 degrees, flat back","Pull the bell to your hip","Squeeze the shoulder blade"]},
+  {id:"kb_lunge", grip:"Two hands", stance:"Standing", name:"Reverse lunge",    sets:"", reps:"30 sec", note:"alternating, bell at chest",
+   works:"Quads · Glutes · Hamstrings · Hip flexors · Balance",
+   about:"Single-leg work, so each side is loaded on its own and the smaller hip stabilisers have to keep you steady. Stepping back is easier on the knees than lunging forward.",
+   cues:["Step back, not forward","Back knee to just above the floor","Push through the front heel"]},
+  {id:"kb_press", grip:"One hand", stance:"Standing", name:"Single-arm press", sets:"", reps:"30 sec", note:"15 sec each side, ribs down",
+   works:"Shoulders · Triceps · Obliques · Core",
+   about:"Pressing on one side only means your obliques and deep core have to stop you leaning, so it builds shoulders and anti-tilt core strength at the same time.",
+   cues:["Ribs down, glutes tight","Press up, not around your head","Finish with the bicep by your ear"]},
+  {id:"kb_curl", grip:"Two hands", stance:"Standing",  name:"Kettlebell curl",  sets:"", reps:"30 sec", note:"hold the horns, elbows pinned",
+   works:"Biceps · Brachialis · Forearms · Grip",
+   about:"Direct arm work. Gripping the horns rather than the handle turns it into a hammer curl, which builds the forearm and the muscle underneath the bicep as well.",
+   cues:["Hold the horns, palms facing in","Elbows pinned to your sides","Lower slower than you lift"]},
+  {id:"kb_twist", grip:"Two hands", stance:"Seated", name:"Russian twist",    sets:"", reps:"30 sec", note:"chest up, rotate through the ribs",
+   works:"Obliques · Abs · Deep core",
+   about:"Rotation is the one direction the rest of the circuit misses. Turn through the ribs rather than swinging the arms, and keep your chest tall the whole set.",
+   cues:["Lean back to about 45 degrees","Rotate through the ribs","Keep the chest tall throughout"]},
+];
+
+/* 3 rounds × (6×40s work + 5×20s rest) + 2×90s round breaks = 1200s */
+const KB_SEGS=(()=>{
+  const out=[];
+  for(let r=0;r<KB_ROUNDS;r++){
+    KETTLEBELL.forEach((ex,i)=>{
+      out.push({type:"work",secs:KB_WORK,ex,round:r+1});
+      const last=i===KETTLEBELL.length-1;
+      if(!last)                 out.push({type:"rest", secs:KB_REST,      next:KETTLEBELL[i+1], round:r+1});
+      else if(r<KB_ROUNDS-1)    out.push({type:"round",secs:KB_ROUND_REST,next:KETTLEBELL[0],   round:r+1});
+    });
+  }
+  return out;
+})();
+const KB_TOTAL=KB_SEGS.reduce((a,s)=>a+s.secs,0);
+const KB_STARTS=(()=>{let acc=0;return KB_SEGS.map(s=>{const t=acc;acc+=s.secs;return t})})();
+const KB_LABEL=Math.round(KB_TOTAL/60)+" min";
+
+
 /* The shift rota is no longer what decides training — it is kept only so a
    day can tell you whether you are on days, nights or off. */
 const CYCLE=16;
@@ -796,7 +1022,10 @@ let customSessions=[...DEFAULT_SESSIONS];
 let photoCache={}, day1PhotoLabel="Before";
 let activeTab="today", animateNext=true;
 let nutriPhase="metabolic";
-let collapsed={train:false,nutri:false};
+let collapsed={train:false,kb:true};
+let kbVideo=KB_VIDEO_DEFAULT, kbEditing=false;
+let kbTimer={running:false,base:0,startedAt:0};
+let kbFocus=false;   // base = ms banked while paused
 let editingSession=null, openSession=null;
 
 const BEFORE_KEY="__day1__";   // unchanged key — keeps existing before-photos
@@ -1184,10 +1413,31 @@ function foldBody(id,inner){
 }
 
 function viewFitness(){
+  if(kbFocus)return kbFocusView();
   const c=todayCounts(), pct=c.total?Math.round(c.done/c.total*100):0;
   const sess=currentSession();
   const trainDone=sess?sess.items.filter(i=>dayState.checked[i.id]).length:0;
   const restDay=!sess||!sess.items.length;
+  const kbDone=KETTLEBELL.filter(k=>dayState.checked[k.id]).length;
+  const kbInner = `
+    <div class="card-body">${kbTimerHtml()}</div>
+    <div class="card-body" style="border-top:1px solid var(--line);padding-bottom:12px">
+      <div class="kb-note">${KB_ROUNDS} rounds · ${KETTLEBELL.length} moves · ${KB_WORK} sec work, ${KB_REST} sec rest · ${KB_ROUND_REST} sec between rounds.
+        Conditioning on top of the split — it is not one of the six days.</div>
+      ${kbEditing
+        ? `<div class="kb-video" style="gap:8px">
+             <input class="input" id="kbUrl" value="${esc(kbVideo)}" placeholder="Paste a video URL">
+             <button class="btn btn-accent btn-sm" id="kbSaveUrl">Save</button>
+           </div>`
+        : `<div class="kb-video">
+             <a class="btn btn-ghost btn-sm" href="${esc(kbVideo)}" target="_blank" rel="noopener"
+                style="text-align:center;text-decoration:none">▶ Watch how to do it</a>
+             <button class="link-sm" id="kbEditUrl">Change</button>
+           </div>`}
+    </div>
+    <div class="card-body flush" style="border-top:1px solid var(--line)">
+      ${KETTLEBELL.map(k=>taskHtml(k.id,k.name,[k.reps,k.note].filter(Boolean).join(" · "))).join("")}
+    </div>`;
 
   const trainInner = restDay
     ? `<div class="card-body"><div class="empty" style="padding:10px 0 4px">
@@ -1223,6 +1473,12 @@ function viewFitness(){
     ${foldHead("train",sess?esc(sess.name):"Training",sess&&sess.items.length?trainDone+"/"+sess.items.length:"rest",
       !!sess&&sess.items.length>0&&trainDone===sess.items.length)}
     ${foldBody("train",trainInner)}
+  </section>
+
+  <section class="card">
+    ${foldHead("kb","Kettlebell · "+KB_LABEL,kbDone+"/"+KETTLEBELL.length,kbDone===KETTLEBELL.length,
+      `<button class="info-btn" id="kbInfo" title="What each move works" aria-label="What each move works">i</button>`)}
+    ${foldBody("kb",kbInner)}
   </section>
 
   ${restDay?"":`<section class="card">
@@ -1278,6 +1534,460 @@ const TRAIN_RULES=[
 
 
 /* While the circuit runs the workout takes over the page. */
+function kbFocusView(){
+  const st=kbState();
+  const cls=st.done?"done":st.seg?(st.seg.type==="work"?"work":"rest"):"";
+  // during a rest we teach the move that is coming up
+  const show=st.done?null:(st.seg.type==="work"?st.seg.ex:st.seg.next);
+  const roundOf=st.done?KB_ROUNDS:st.seg.round;
+  const chips=KETTLEBELL.map((k,i)=>{
+    const cur=show&&k.id===show.id;
+    const did=!!dayState.checked[k.id];
+    return `<button class="mv-chip${cur?" now":""}${did&&!cur?" did":""}" data-move="${i}">${esc(k.name)}</button>`;
+  }).join("");
+
+  return `
+  <section class="focus ${cls}" id="kbTimer">
+    <div class="focus-top">
+      <div class="focus-phase" id="kbPhase">${kbPhaseText(st)}</div>
+      <button class="focus-exit" id="kbExit" aria-label="Leave workout view">✕</button>
+    </div>
+
+    <div class="focus-mid">
+      <div class="focus-visual">
+        <div class="pose-cols">
+          ${show?poseSvg(show.id):'<svg class="pose" viewBox="0 0 100 100"></svg>'}
+          ${show?miniBody(show):""}
+        </div>
+      </div>
+      <div class="focus-info">
+        <div class="focus-ex" id="kbEx">${kbExText(st)}</div>
+        ${show?`<div class="how-chips"><span class="how-chip">${esc(show.grip)}</span><span class="how-chip">${esc(show.stance)}</span></div>`:""}
+        <div class="focus-time" id="kbTime">${fmtMS(kbSegLeftMs(st))}</div>
+        <div class="track"><div class="fill" id="kbSegFill" style="width:${kbSegPct(st)}%"></div></div>
+        <ul class="focus-cues">${show?(show.cues||[]).map(c=>`<li>${esc(c)}</li>`).join(""):""}</ul>
+        <div class="focus-next" id="kbNext">${kbNextText(st)}</div>
+      </div>
+    </div>
+
+    <div class="focus-foot">
+      <div class="mv-strip">${chips}</div>
+      <div class="kb-total">
+        <span id="kbTotal">${fmtMS((KB_TOTAL-st.elapsed)*1000)} left</span>
+        <span class="kb-total-of">round ${roundOf} of ${KB_ROUNDS} · of ${fmtMS(KB_TOTAL*1000)}</span>
+      </div>
+      <div class="track"><div class="fill" id="kbFill" style="width:${Math.min(100,st.elapsed/KB_TOTAL*100)}%"></div></div>
+      ${kbCtlHtml(st)}
+    </div>
+  </section>`;
+}
+
+function kbTimerHtml(){
+  const st=kbState();
+  const cls=st.done?"done":st.seg?st.seg.type==="work"?"work":"rest":"";
+  return `<div class="kb-timer ${cls}" id="kbTimer">
+    <div class="kb-phase" id="kbPhase">${kbPhaseText(st)}</div>
+    <div class="kb-ex" id="kbEx">${kbExText(st)}</div>
+    <div class="kb-time" id="kbTime">${fmtMS(kbSegLeftMs(st))}</div>
+    <div class="track"><div class="fill" id="kbSegFill" style="width:${kbSegPct(st)}%"></div></div>
+    <div class="kb-next" id="kbNext">${kbNextText(st)}</div>
+    <div class="kb-total">
+      <span id="kbTotal">${fmtMS((KB_TOTAL-st.elapsed)*1000)} left</span>
+      <span class="kb-total-of">of ${fmtMS(KB_TOTAL*1000)}</span>
+    </div>
+    <div class="track"><div class="fill" id="kbFill" style="width:${Math.min(100,st.elapsed/KB_TOTAL*100)}%"></div></div>
+    ${kbCtlHtml(st)}
+  </div>`;
+}
+/* where we are in the circuit, derived from elapsed time (no drift) */
+function kbState(){
+  const t=kbElapsed()/1000;
+  let acc=0;
+  for(let i=0;i<KB_SEGS.length;i++){
+    const sg=KB_SEGS[i];
+    if(t<acc+sg.secs)return{i,seg:sg,segStart:acc,elapsed:t,done:false};
+    acc+=sg.secs;
+  }
+  return{i:KB_SEGS.length,seg:null,segStart:KB_TOTAL,elapsed:KB_TOTAL,done:true};
+}
+function kbSegLeftMs(st){return st.done?0:(st.segStart+st.seg.secs-st.elapsed)*1000}
+function kbSegPct(st){return st.done?100:((st.elapsed-st.segStart)/st.seg.secs)*100}
+function kbPhaseText(st){
+  if(st.done)return"Complete";
+  const sg=st.seg;
+  if(sg.type==="work") return`Round ${sg.round} of ${KB_ROUNDS} · Work`;
+  if(sg.type==="rest") return`Round ${sg.round} of ${KB_ROUNDS} · Rest`;
+  return`Round ${sg.round} done · Break`;
+}
+function kbExText(st){
+  if(st.done)return"Circuit done";
+  return st.seg.type==="work"?st.seg.ex.name:"Rest";
+}
+function kbNextText(st){
+  if(st.done)return"";
+  if(st.seg.type==="work"){
+    const nx=KB_SEGS[st.i+1];
+    return nx&&nx.next?"Next: "+nx.next.name:(KB_SEGS[st.i+1]?"Next: rest":"Last one");
+  }
+  return"Up next: "+st.seg.next.name;
+}
+function kbToggleLabel(st){
+  if(st.done)return"Done";
+  if(kbTimer.running)return"Pause";
+  return st.elapsed>0?"Resume":"Start";
+}
+/* ── 3D exercise figure ──────────────────────────────────────────
+   A humanoid rig with real joint limits. Angles are measured from
+   straight-down, positive = forward, so elbows and knees can only flex the
+   way a body actually flexes. Rendered as tapered volumes with depth
+   shading, projected to SVG — no 3D library to fail at runtime. */
+const D=Math.PI/180;
+const rotX=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return{x:v.x,y:v.y*c-v.z*s,z:v.y*s+v.z*c}};
+const rotY=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return{x:v.x*c+v.z*s,y:v.y,z:-v.x*s+v.z*c}};
+const rotZ=(v,a)=>{const c=Math.cos(a),s=Math.sin(a);return{x:v.x*c-v.y*s,y:v.x*s+v.y*c,z:v.z}};
+const add=(p,d,k)=>({x:p.x+d.x*k,y:p.y+d.y*k,z:p.z+d.z*k});
+const cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+/* unit vector: 0 = straight down, 90 = forward, 180 = straight up */
+const dir=(deg,yaw)=>{const t=deg*D;return rotY({x:0,y:-Math.cos(t),z:Math.sin(t)},(yaw||0)*D)};
+
+const SEG={torso:46,neck:11,head:10,upper:27,fore:25,thigh:45,shin:44,foot:12};
+const POSE_DEFAULTS={py:96,torso:0,twist:0,tilt:0,
+  armL:0,armR:0,elbL:0,elbR:0,hipL:0,hipR:0,kneL:0,kneR:0,
+  armYawL:0,armYawR:0,legYawL:0,legYawR:0,stance:0,hipW:10,armWorld:false,bell:"both"};
+
+function skeleton(p){
+  const J={};
+  J.pelvis={x:0,y:p.py,z:0};
+  const up=dir(180-p.torso);                                  // spine, leaning forward by torso
+  J.chest=add(J.pelvis,up,SEG.torso);
+  J.neck =add(J.chest,up,SEG.neck);
+  J.head =add(J.neck,up,SEG.head);
+  const side=rotY({x:1,y:0,z:0},p.twist*D);
+  J.shoL=add(J.chest,side,-18); J.shoR=add(J.chest,side,18);
+  J.hipL=add(J.pelvis,side,-p.hipW); J.hipR=add(J.pelvis,side,p.hipW);
+
+  /* arms: shoulder swings in world space, elbow only ever flexes (0..150) */
+  const arm=(sho,a,e,yaw)=>{
+    const el=add(sho,dir(a,yaw),SEG.upper);
+    return[el,add(el,dir(a+cl(e,0,150),yaw),SEG.fore)];
+  };
+  const ab=p.armWorld?0:p.torso;             // shoulder angles are relative to the trunk
+  [J.elbL,J.wriL]=arm(J.shoL,ab+p.armL,p.elbL,p.twist+p.armYawL);
+  [J.elbR,J.wriR]=arm(J.shoR,ab+p.armR,p.elbR,p.twist+p.armYawR);
+
+  /* legs: knee only ever flexes backward (0..150), never past straight */
+  /* stance widens the legs out to the sides, so wide-stance moves read right */
+  const leg=(hip,h,k,yaw,abd)=>{
+    const out=v=>rotZ(v,abd*D);
+    const kn=add(hip,out(dir(h,yaw)),SEG.thigh);
+    const an=add(kn,out(dir(h-cl(k,0,150),yaw)),SEG.shin);
+    return[kn,an,add(an,dir(90,yaw),SEG.foot)];
+  };
+  [J.kneL,J.ankL,J.toeL]=leg(J.hipL,p.hipL,p.kneL,p.legYawL,-p.stance);
+  [J.kneR,J.ankR,J.toeR]=leg(J.hipR,p.hipR,p.kneR,p.legYawR,p.stance);
+
+  if(p.tilt){                                                 // lay the whole body down
+    const o=J.pelvis;
+    for(const k in J){
+      const v=rotX({x:J[k].x-o.x,y:J[k].y-o.y,z:J[k].z-o.z},p.tilt*D);
+      J[k]={x:o.x+v.x,y:o.y+v.y,z:o.z+v.z};
+    }
+  }
+  return J;
+}
+
+/* limb volumes: [a, b, radius at a, radius at b] */
+const LIMBS=[["pelvis","chest",4.6,6.6],["neck","head",2.3,2.0],
+  ["shoL","elbL",2.7,2.1],["elbL","wriL",2.1,1.6],["shoR","elbR",2.7,2.1],["elbR","wriR",2.1,1.6],
+  ["hipL","kneL",4.0,2.9],["kneL","ankL",2.9,1.9],["hipR","kneR",4.0,2.9],["kneR","ankR",2.9,1.9],
+  ["ankL","toeL",1.9,1.4],["ankR","toeR",1.9,1.4]];
+
+const RIG={
+  /* every pose is grounded: pelvis height is derived from the leg chain so
+     the feet land on the floor instead of hovering or sinking through it. */
+  kb_swing:[
+    {torso:74,py:88.6,stance:14,hipW:12,hipL:-8,hipR:-8,kneL:18,kneR:18,armWorld:true,armL:-36,armR:-36,elbL:5,elbR:5},
+    {torso:54,py:92,stance:14,hipW:12,hipL:-4,hipR:-4,kneL:10,kneR:10,armWorld:true,armL:-12,armR:-12,elbL:4,elbR:4},
+    {torso:24,py:93,stance:14,hipW:12,hipL:-2,hipR:-2,kneL:6,kneR:6,armWorld:true,armL:36,armR:36,elbL:4,elbR:4},
+    {torso:0,py:93.3,stance:14,hipW:12,hipL:0,hipR:0,kneL:3,kneR:3,armWorld:true,armL:84,armR:84,elbL:3,elbR:3}],
+  kb_squat:[
+    {torso:4,py:92.4,stance:16,hipW:12,legYawL:-16,legYawR:16,hipL:0,hipR:0,kneL:4,kneR:4,armL:24,armR:24,elbL:138,elbR:138},
+    {torso:12,py:86.7,stance:16,hipW:12,legYawL:-16,legYawR:16,hipL:30,hipR:30,kneL:34,kneR:34,armL:24,armR:24,elbL:138,elbR:138},
+    {torso:20,py:72.1,stance:16,hipW:12,legYawL:-16,legYawR:16,hipL:58,hipR:58,kneL:62,kneR:62,armL:24,armR:24,elbL:138,elbR:138},
+    {torso:26,py:44.9,stance:16,hipW:12,legYawL:-16,legYawR:16,hipL:95,hipR:95,kneL:105,kneR:105,armL:24,armR:24,elbL:138,elbR:138}],
+  kb_floor:[
+    {tilt:-88,py:13,hipL:80,hipR:80,kneL:80,kneR:80,armL:14,armR:30,elbL:10,elbR:92,bell:"R"},
+    {tilt:-88,py:13,hipL:80,hipR:80,kneL:80,kneR:80,armL:14,armR:58,elbL:10,elbR:56,bell:"R"},
+    {tilt:-88,py:13,hipL:80,hipR:80,kneL:80,kneR:80,armL:14,armR:88,elbL:10,elbR:6,bell:"R"}],
+  kb_row:[
+    {torso:50,py:93.3,stance:7,hipL:-5,hipR:-5,kneL:12,kneR:12,armWorld:true,armL:2,armR:4,elbL:16,elbR:6,bell:"R"},
+    {torso:50,py:93.3,stance:7,hipL:-5,hipR:-5,kneL:12,kneR:12,armWorld:true,armL:2,armR:-10,elbL:16,elbR:70,bell:"R"},
+    {torso:50,py:93.3,stance:7,hipL:-5,hipR:-5,kneL:12,kneR:12,armWorld:true,armL:2,armR:-25,elbL:16,elbR:140,bell:"R"}],
+  kb_lunge:[
+    {torso:4,py:96,hipL:0,hipR:0,kneL:3,kneR:3,armL:24,armR:24,elbL:138,elbR:138},
+    {torso:7,py:86,hipL:38,hipR:-10,kneL:40,kneR:35,armL:24,armR:24,elbL:138,elbR:138},
+    {torso:10,py:63,hipL:75,hipR:-15,kneL:78,kneR:70,armL:24,armR:24,elbL:138,elbR:138}],
+  kb_press:[
+    {torso:2,py:96,kneL:3,kneR:3,armL:2,armR:10,elbL:6,elbR:145,bell:"R"},
+    {torso:2,py:96,kneL:3,kneR:3,armL:2,armR:70,elbL:6,elbR:96,bell:"R"},
+    {torso:2,py:96,kneL:3,kneR:3,armL:2,armR:120,elbL:6,elbR:48,bell:"R"},
+    {torso:2,py:96,kneL:3,kneR:3,armL:2,armR:174,elbL:6,elbR:4,bell:"R"}],
+  kb_curl:[
+    {torso:2,py:96,kneL:3,kneR:3,armL:4,armR:4,elbL:6,elbR:6},
+    {torso:2,py:96,kneL:3,kneR:3,armL:6,armR:6,elbL:76,elbR:76},
+    {torso:2,py:96,kneL:3,kneR:3,armL:8,armR:8,elbL:142,elbR:142}],
+  kb_twist:[
+    {torso:-42,py:11.8,stance:9,hipL:125,hipR:125,kneL:79,kneR:79,armL:84,armR:84,elbL:62,elbR:62,twist:-34},
+    {torso:-42,py:11.8,stance:9,hipL:125,hipR:125,kneL:79,kneR:79,armL:84,armR:84,elbL:62,elbR:62,twist:0},
+    {torso:-42,py:11.8,stance:9,hipL:125,hipR:125,kneL:79,kneR:79,armL:84,armR:84,elbL:62,elbR:62,twist:34}],
+};
+const VIEW={kb_swing:58,kb_squat:56,kb_floor:96,kb_row:62,kb_lunge:52,kb_press:66,kb_curl:62,kb_twist:72};
+const REP_LABELS={
+  kb_swing:["Hinge back","Drive tall"], kb_squat:["Stand tall","Sit deep"],
+  kb_floor:["Elbow down","Press up"],   kb_row:["Arm long","Pull to hip"],
+  kb_lunge:["Stand","Step back"],       kb_press:["Racked","Locked out"],
+  kb_curl:["Arms long","Curl up"],      kb_twist:["Bell left","Bell right"],
+};
+const fullPose=p=>({...POSE_DEFAULTS,...p});
+function lerpPose(a,b,t){const o={};for(const k in a)o[k]=typeof a[k]==="number"?a[k]+(b[k]-a[k])*t:a[k];return o}
+/* walk a multi-keyframe sequence, so longer moves stay fluid */
+function poseAt(frames,t){
+  if(frames.length===1)return fullPose(frames[0]);
+  const n=frames.length-1, x=cl(t,0,1)*n, i=Math.min(n-1,Math.floor(x));
+  return lerpPose(fullPose(frames[i]),fullPose(frames[i+1]),x-i);
+}
+function project(v,ang,z,oy){
+  const r=rotY(v,ang);
+  const k=250/(250-r.z*0.55)*z;
+  return{x:50+r.x*0.42*k, y:99-oy-r.y*0.42*k, d:r.z, k};
+}
+/* nearer body parts sit lighter, so the form reads in three dimensions */
+function shade(d){
+  const t=cl((d+48)/96,0,1);
+  const e=t*t*(3-2*t);                    // steeper falloff separates near from far
+  const c=Math.round(48+e*172);
+  return `rgb(${c},${c+5},${c+12})`;
+}
+function tapered(A,B,rA,rB){
+  const dx=B.x-A.x, dy=B.y-A.y, L=Math.hypot(dx,dy)||1, nx=-dy/L, ny=dx/L;
+  return `M${(A.x+nx*rA).toFixed(1)},${(A.y+ny*rA).toFixed(1)} L${(B.x+nx*rB).toFixed(1)},${(B.y+ny*rB).toFixed(1)}`+
+         ` L${(B.x-nx*rB).toFixed(1)},${(B.y-ny*rB).toFixed(1)} L${(A.x-nx*rA).toFixed(1)},${(A.y-ny*rA).toFixed(1)} Z`;
+}
+/* frame each move automatically: sample its whole range and camera swing once,
+   so every exercise fills the box and nothing drifts off the edge mid-rep */
+const FIT=new Map();
+function fitFor(id){
+  if(FIT.has(id))return FIT.get(id);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  const base=(VIEW[id]??48);
+  for(let a=-34;a<=34;a+=17)for(let s=0;s<=1.0001;s+=0.125){
+    const J=skeleton(poseAt(RIG[id],s));
+    for(const k in J){
+      const q=project(J[k],(base+a)*D,1,0);
+      x0=Math.min(x0,q.x-8); x1=Math.max(x1,q.x+8);
+      y0=Math.min(y0,q.y-9); y1=Math.max(y1,q.y+9);
+    }
+  }
+  const sc=Math.min(97/(x1-x0),97/(y1-y0));
+  const f={sc,tx:50-sc*(x0+x1)/2,ty:51-sc*(y0+y1)/2};
+  FIT.set(id,f); return f;
+}
+function figureSvg(id,t,ang,ghost){
+  const fr=RIG[id]; if(!fr)return"";
+  const p=poseAt(fr,t), J=skeleton(p), P={};
+  for(const k in J)P[k]=project(J[k],ang,1,0);
+  const parts=[];
+  const OL='';
+  const blob=(pt,r,d)=>`<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${(r*pt.k).toFixed(2)}" fill="${shade(d)}"${OL}/>`;
+  LIMBS.forEach(([a,b,rA,rB])=>{
+    const A=P[a],B=P[b],d=(A.d+B.d)/2,f=shade(d);
+    parts.push({d,s:`<path d="${tapered(A,B,rA*A.k,rB*B.k)}" fill="${f}"${OL}/>`+blob(A,rA,d)+blob(B,rB,d)});
+  });
+  parts.push({d:P.shoL.d,s:blob(P.shoL,3.2,P.shoL.d)});
+  parts.push({d:P.shoR.d,s:blob(P.shoR,3.2,P.shoR.d)});
+  parts.push({d:P.wriL.d,s:blob(P.wriL,1.8,P.wriL.d)});
+  parts.push({d:P.wriR.d,s:blob(P.wriR,1.8,P.wriR.d)});
+  parts.push({d:P.head.d,s:`<ellipse cx="${P.head.x.toFixed(1)}" cy="${P.head.y.toFixed(1)}" rx="${(4.9*P.head.k).toFixed(2)}" ry="${(6.1*P.head.k).toFixed(2)}" fill="${shade(P.head.d)}"${OL}/>`});
+  const mode=p.bell, hands=mode==="R"?[P.wriR]:mode==="L"?[P.wriL]:[P.wriL,P.wriR];
+  const bx=hands.reduce((s,h)=>s+h.x,0)/hands.length, by=hands.reduce((s,h)=>s+h.y,0)/hands.length;
+  const bd=hands.reduce((s,h)=>s+h.d,0)/hands.length, bk=hands.reduce((s,h)=>s+h.k,0)/hands.length;
+  const br=5.8*bk;
+  parts.push({d:bd+2,s:`<g class="bell"><circle cx="${bx.toFixed(1)}" cy="${(by+br*0.55).toFixed(1)}" r="${br.toFixed(2)}"/>`+
+    `<path d="M${(bx-br*0.66).toFixed(1)} ${(by+br*0.1).toFixed(1)} q${(br*0.66).toFixed(1)} ${(-br*0.95).toFixed(1)} ${(br*1.32).toFixed(1)} 0" stroke-width="${(br*0.4).toFixed(2)}"/></g>`});
+  parts.sort((a,b)=>a.d-b.d);
+  const body=parts.map(x=>x.s).join("");
+  if(ghost)return `<g opacity=".17">${body}</g>`;
+  const f=fitFor(id);
+  const floor=`<ellipse class="gnd" cx="50" cy="97" rx="26" ry="3.4"/>`;
+  return `<g transform="translate(${f.tx.toFixed(2)},${f.ty.toFixed(2)}) scale(${f.sc.toFixed(3)})">`+
+    floor+figureSvg(id,t<0.5?1:0,ang,true)+body+`</g>`;
+}
+
+let repT=0, camA=34, camDrag=0, dragging=false, dragX=0;
+function poseSvg(id){
+  const labs=REP_LABELS[id]||["",""];
+  return `<div class="pose-wrap" id="poseWrap" data-ex="${id}" data-labels="${labs.join("|")}">
+    <svg class="pose" id="poseSvg" viewBox="0 0 100 100">${figureSvg(id,0,camA*D)}</svg>
+    <div class="pose-step" id="poseStep">${labs[0]}</div>
+    <div class="pose-hint">drag to turn</div>
+  </div>`;
+}
+function paintFrames(){
+  const svg=el("poseSvg"), wrap=el("poseWrap"); if(!svg||!wrap)return;
+  const id=wrap.dataset.ex; if(!RIG[id])return;
+  svg.innerHTML=figureSvg(id,repT,(camA+camDrag)*D);
+  const labs=(wrap.dataset.labels||"").split("|");
+  const step=el("poseStep");
+  if(step)step.textContent=repT<0.5?labs[0]:labs[1];
+}
+function poseTick(ts){
+  requestAnimationFrame(poseTick);
+  const wrap=el("poseWrap"); if(!wrap)return;
+  const phase=(ts%3000)/3000;                      // ~3s per rep, unhurried
+  const raw=0.5-0.5*Math.cos(phase*2*Math.PI);
+  repT=raw*raw*(3-2*raw);        // linger at each end of the range
+  camA=(VIEW[wrap.dataset.ex]??48)+20*Math.sin(ts/4600);
+  paintFrames();
+}
+requestAnimationFrame(poseTick);
+document.addEventListener("pointerdown",e=>{
+  if(!e.target.closest("#poseWrap"))return;
+  dragging=true; dragX=e.clientX;
+});
+document.addEventListener("pointermove",e=>{if(dragging){camDrag+=(e.clientX-dragX)*0.6;dragX=e.clientX;}});
+document.addEventListener("pointerup",()=>{dragging=false});
+
+/* muscle label → regions on the body diagram */
+const MUSCLE_MAP={
+  "chest":["chest"], "shoulders":["shoulders"], "front delts":["shoulders"], "rear delts":["shoulders"],
+  "biceps":["biceps"], "brachialis":["biceps"], "triceps":["triceps"],
+  "forearms":["forearms"], "grip":["forearms"],
+  "lats":["lats"], "mid-back":["upperback","lats"], "upper back":["upperback"], "lower back":["lowerback"],
+  "abs":["abs"], "core":["abs","obliques"], "deep core":["abs"], "obliques":["obliques"],
+  "glutes":["glutes"], "hamstrings":["hams"], "quads":["quads"], "hip flexors":["quads"],
+  "inner thigh":["adductors"], "balance":[],
+};
+function musclesFor(k){
+  const out=new Set();
+  (k.works||"").split("·").forEach(w=>(MUSCLE_MAP[w.trim().toLowerCase()]||[]).forEach(r=>out.add(r)));
+  return out;
+}
+/* the same diagram the info sheet uses, reused inline during the workout */
+const BODY_MARKUP=(()=>{const n=el("kbBody");return n?n.innerHTML:""})();
+function miniBody(k){
+  if(!BODY_MARKUP)return"";
+  const on=musclesFor(k);
+  const html=BODY_MARKUP.replace(/class="m" data-m="([a-z]+)"/g,
+    (m,g)=>on.has(g)?`class="m on" data-m="${g}"`:m);
+  return `<div class="pose-body-wrap">
+    <svg class="bodymap pose-body" viewBox="0 0 220 158" aria-hidden="true">${html}</svg>
+    <div class="pose-body-cap">Where you should feel it</div>
+  </div>`;
+}
+function paintBody(k){
+  const on=musclesFor(k);
+  document.querySelectorAll("#kbBody .m").forEach(n=>n.classList.toggle("on",on.has(n.dataset.m)));
+  el("kbFigName").textContent=k.name;
+}
+let kbInfoSel=0;
+function openKbInfo(){
+  el("kbInfoBody").innerHTML=KETTLEBELL.map((k,i)=>`
+    <div class="info-row${i===kbInfoSel?" sel":""}" data-i="${i}">
+      <div class="info-n">${esc(k.name)}</div>
+      <div class="info-m">${esc(k.works)}</div>
+      <div class="info-how">${esc(k.grip)} · ${esc(k.stance)}</div>
+      <div class="info-d">${esc(k.about)}</div>
+    </div>`).join("");
+  // hover previews on a mouse, tap selects on touch — both paint the figure
+  document.querySelectorAll(".info-row").forEach(n=>{
+    const i=+n.dataset.i;
+    n.addEventListener("mouseenter",()=>paintBody(KETTLEBELL[i]));
+    n.addEventListener("mouseleave",()=>paintBody(KETTLEBELL[kbInfoSel]));
+    n.addEventListener("click",()=>{
+      kbInfoSel=i;paintBody(KETTLEBELL[i]);
+      document.querySelectorAll(".info-row").forEach(r=>r.classList.toggle("sel",+r.dataset.i===i));
+    });
+  });
+  paintBody(KETTLEBELL[kbInfoSel]);
+  el("kbInfoModal").classList.remove("hidden");
+}
+function closeKbInfo(){el("kbInfoModal").classList.add("hidden")}
+
+/* jump the clock to the head of a segment — skipping never auto-ticks a move */
+function kbGoto(i){
+  i=Math.max(0,Math.min(KB_SEGS.length-1,i));
+  kbTimer.base=KB_STARTS[i]*1000;
+  if(kbTimer.running)kbTimer.startedAt=Date.now();
+  kbLastSeg=i;
+  render();
+}
+function kbSkip(n){const st=kbState();kbGoto((st.done?KB_SEGS.length-1:st.i)+n)}
+/* jump to a chosen move within the round you are already in */
+function kbGotoMove(idx){
+  const st=kbState();
+  const round=st.done?KB_ROUNDS:st.seg.round;
+  const id=KETTLEBELL[idx]?.id;
+  let t=KB_SEGS.findIndex(sg=>sg.type==="work"&&sg.round===round&&sg.ex.id===id);
+  if(t<0)t=KB_SEGS.findIndex(sg=>sg.type==="work"&&sg.ex.id===id);
+  if(t>=0)kbGoto(t);
+}
+function kbCtlHtml(st){
+  return `<div class="kb-ctl">
+    <button class="btn btn-ghost ctl-ico" id="kbSkipPrev" title="Previous" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg></button>
+    <button class="btn ${kbTimer.running?"btn-ghost":"btn-accent"}" id="kbToggle" style="flex:2">${kbToggleLabel(st)}</button>
+    <button class="btn btn-ghost ctl-ico" id="kbSkipNext" title="Skip" aria-label="Skip">
+      <svg viewBox="0 0 24 24"><polyline points="13 7 18 12 13 17"/><polyline points="6 7 11 12 6 17"/></svg></button>
+  </div>
+  <button class="btn btn-ghost btn-block btn-sm" id="kbReset" style="margin-top:9px">Reset circuit</button>`;
+}
+function kbElapsed(){return kbTimer.running? kbTimer.base+(Date.now()-kbTimer.startedAt) : kbTimer.base}
+function fmtMS(ms){
+  const t=Math.max(0,Math.ceil(ms/1000));
+  return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+}
+let kbLastSeg=-1;
+function kbPaint(){
+  const wrap=el("kbTimer");if(!wrap)return;
+  const st=kbState();
+
+  // segment changed → tick off the finished movement and buzz the phase change
+  if(st.i!==kbLastSeg){
+    if(kbLastSeg>=0&&kbTimer.running){
+      const prev=KB_SEGS[kbLastSeg];
+      if(prev&&prev.type==="work"&&!dayState.checked[prev.ex.id]){
+        dayState.checked[prev.ex.id]=true;persistDay();
+        document.querySelectorAll(`.task[data-id="${prev.ex.id}"]`).forEach(n=>n.classList.add("done"));
+        const kb=el("kbBadge");
+        if(kb){const n=KETTLEBELL.filter(x=>dayState.checked[x.id]).length;
+          kb.textContent=n+"/"+KETTLEBELL.length;kb.classList.toggle("on",n===KETTLEBELL.length)}
+      }
+      if(navigator.vibrate)try{navigator.vibrate(st.done?[120,60,120]:60)}catch(e){}
+    }
+    kbLastSeg=st.i;
+    if(kbFocus){render();return}      // new segment → swap pose, cues and chips
+  }
+
+  const phase=st.done?"done":st.seg?(st.seg.type==="work"?"work":"rest"):"";
+  wrap.classList.remove("work","rest","done");   // keep the base class (kb-timer or focus)
+  if(phase)wrap.classList.add(phase);
+  el("kbPhase").textContent=kbPhaseText(st);
+  el("kbEx").textContent=kbExText(st);
+  el("kbTime").textContent=fmtMS(kbSegLeftMs(st));
+  el("kbNext").textContent=kbNextText(st);
+  el("kbSegFill").style.width=kbSegPct(st)+"%";
+  el("kbTotal").textContent=fmtMS((KB_TOTAL-st.elapsed)*1000)+" left";
+  el("kbFill").style.width=Math.min(100,st.elapsed/KB_TOTAL*100)+"%";
+  const btn=el("kbToggle");if(btn)btn.textContent=kbToggleLabel(st);
+
+  if(st.done&&kbTimer.running){kbStop();toast("Circuit complete — "+KB_LABEL);}
+}
+function kbStop(){
+  if(!kbTimer.running)return;
+  kbTimer.base=kbElapsed();kbTimer.running=false;
+  const b=el("kbToggle");if(b){b.textContent="Resume";b.className="btn btn-accent"}
+}
+
 /* ── PROGRESS ── */
 function viewProgress(){
   const s=stats();
@@ -1667,6 +2377,30 @@ function wire(){
 
   el("goFitness")?.addEventListener("click",()=>setTab("fitness"));
 
+  // kettlebell circuit
+  el("kbToggle")?.addEventListener("click",()=>{
+    if(kbTimer.running){kbStop()}
+    else{
+      kbTimer.startedAt=Date.now();kbTimer.running=true;
+      if(!kbFocus){kbFocus=true;render();return}          // starting takes over the page
+      const b=el("kbToggle");if(b){b.textContent="Pause";b.className="btn btn-ghost"}
+    }
+  });
+  el("kbExit")?.addEventListener("click",()=>{kbFocus=false;render()});
+  el("kbSkipPrev")?.addEventListener("click",()=>kbSkip(-1));
+  el("kbSkipNext")?.addEventListener("click",()=>kbSkip(1));
+  document.querySelectorAll("[data-move]").forEach(n=>n.addEventListener("click",()=>kbGotoMove(+n.dataset.move)));
+  el("kbReset")?.addEventListener("click",()=>{
+    kbTimer={running:false,base:0,startedAt:0};kbFocus=false;kbLastSeg=-1;render();
+  });
+  el("kbInfo")?.addEventListener("click",e=>{e.stopPropagation();openKbInfo()});
+  el("kbEditUrl")?.addEventListener("click",()=>{kbEditing=true;render()});
+  el("kbSaveUrl")?.addEventListener("click",()=>{
+    const v=el("kbUrl").value.trim();
+    kbVideo=/^https?:\/\//i.test(v)?v:KB_VIDEO_DEFAULT;
+    kbEditing=false;save("kbVideo",kbVideo);render();toast("Video link saved");
+  });
+
   // nutrition
   document.querySelectorAll("[data-phase]").forEach(n=>n.addEventListener("click",()=>{
     nutriPhase=n.dataset.phase;save("nutriPhase",nutriPhase);render();
@@ -1694,6 +2428,7 @@ function wire(){
   }));
 
   if(activeTab==="progress"){const g=el("gridScroll");if(g)g.scrollLeft=g.scrollWidth}
+  paintFrames();
   if(activeTab==="settings")wireSettings();
 }
 
@@ -1841,6 +2576,7 @@ function pickSession(k){
   if(dayState.session!==k){
     const keep={};
     HABITS.forEach(h=>{if(dayState.checked[h.id])keep[h.id]=true});
+    KETTLEBELL.forEach(k=>{if(dayState.checked[k.id])keep[k.id]=true});
     const s=sessById(k);if(s)s.items.forEach(i=>{if(dayState.checked[i.id])keep[i.id]=true});
     dayState.checked=keep;dayState.session=k;persistDay();
   }
@@ -1918,6 +2654,7 @@ function tickClock(){
   const h=Math.floor(r/36e5);r-=h*36e5;
   const m=Math.floor(r/6e4);r-=m*6e4;
   const s=Math.floor(r/1e3);
+  kbPaint();
   const c=el("clock");
   if(c)c.textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
@@ -1984,7 +2721,8 @@ async function doSignOut(){
   rotationStart=parseISO(ROTA_ANCHOR);trainStart=parseISO(TRAIN_ANCHOR);nutriPhase="metabolic";
   customSessions=[...DEFAULT_SESSIONS];
   day1PhotoLabel="Before";editingSession=null;activeTab="today";syncNav();
-  collapsed={train:false,nutri:false};
+  collapsed={train:false,kb:true};kbVideo=KB_VIDEO_DEFAULT;kbEditing=false;
+  kbTimer={running:false,base:0,startedAt:0};kbFocus=false;
   START=parseISO(DEF_START);TARGET=parseISO(DEF_TARGET);applyChallengeDates();
   el("shell").classList.add("hidden");el("navBar").classList.add("hidden");
   el("authScreen").style.display="flex";
@@ -2044,6 +2782,10 @@ onAuthStateChanged(auth,async user=>{
   tickClock();setInterval(tickClock,1000);
   if(isNewUser&&!(ch&&ch.target))openChallengeSetup();
 });
+
+el("kbInfoClose").addEventListener("click",closeKbInfo);
+el("kbInfoModal").addEventListener("click",e=>{if(e.target===el("kbInfoModal"))closeKbInfo()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeKbInfo()});
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
