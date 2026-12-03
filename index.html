@@ -647,6 +647,41 @@ select.input{appearance:none;cursor:pointer;padding-right:32px;
 .cph-l{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);
   padding:6px 0;border-top:1px solid var(--line)}
 
+
+/* ═══════════════════════════════════════════════════════
+   POSTURE
+   ═══════════════════════════════════════════════════════ */
+.pl-link{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--accent);
+  text-decoration:none;margin-top:6px;padding:3px 0}
+.pl-link:hover{text-decoration:underline}
+.unsure{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--warn);border:1px solid rgba(245,165,36,.35);background:rgba(245,165,36,.10);
+  padding:2px 6px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.pl{padding:14px 18px;border-top:1px solid var(--line)}
+.pl:first-child{border-top:none}
+.pl-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pl-n{font-size:14px;font-weight:700}
+.pl-w{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);
+  white-space:nowrap}
+.pl-d{font-size:12px;font-weight:800;color:var(--accent);margin-top:4px}
+.pl-c{font-size:12px;color:var(--text-3);line-height:1.55;margin-top:4px;font-weight:500}
+.rc-banner{border-color:rgba(245,165,36,.38);background:linear-gradient(160deg,rgba(245,165,36,.07),transparent 60%)}
+.rc-t{font-size:16px;font-weight:800;color:var(--warn);letter-spacing:-.01em}
+.rc-w{font-size:12.5px;color:var(--text-2);margin-top:5px;line-height:1.55;font-weight:500}
+.rc-steps{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.rc-steps li{font-size:12.5px;color:var(--text-2);line-height:1.5;font-weight:500}
+.rc-row{padding:13px 18px;border-top:1px solid var(--line)}
+.rc-row:first-child{border-top:none}
+.rc-rh{display:flex;align-items:center;gap:10px}
+.rc-d{font-size:13px;font-weight:800}
+.rc-del{margin-left:auto;background:none;border:none;color:var(--text-3);font-size:17px;line-height:1;
+  cursor:pointer;padding:2px 4px;transition:color .18s var(--ease)}
+.rc-del:hover{color:var(--danger)}
+.rc-n{font-size:12.5px;color:var(--text-2);line-height:1.6;margin-top:5px;font-weight:500;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.rc-n.empty-n{color:var(--text-3);font-style:italic}
+textarea.rc-notes{resize:vertical;min-height:72px;font-family:inherit;line-height:1.55}
+
 /* ═══════════════════════════════════════════════════════
    NAV
    ═══════════════════════════════════════════════════════ */
@@ -662,14 +697,14 @@ select.input{appearance:none;cursor:pointer;padding-right:32px;
 .nav button:hover{color:var(--text-2)}
 .nav button.on{color:var(--accent)}
 .nav button.on svg{transform:translateY(-1px)}
-@media(max-width:430px){
-  .nav button{font-size:9px;letter-spacing:.03em;gap:4px;padding:10px 0 11px}
-  .nav button svg{width:19px;height:19px}
+@media(max-width:470px){
+  .nav button{font-size:8.5px;letter-spacing:.01em;gap:4px;padding:10px 1px 11px}
+  .nav button svg{width:18px;height:18px}
 }
-@media(max-width:340px){.nav button{font-size:8.2px}.nav button svg{width:17px;height:17px}}
+@media(max-width:360px){.nav button{font-size:7.6px;gap:3px}.nav button svg{width:16px;height:16px}}
 @media(min-width:760px){
   .nav{left:50%;right:auto;transform:translateX(-50%);bottom:20px;width:440px;border:1px solid var(--line);
-    border-radius:var(--r-full);box-shadow:var(--shadow-2);padding-bottom:0;width:520px}
+    border-radius:var(--r-full);box-shadow:var(--shadow-2);padding-bottom:0;width:580px}
   .nav-in{padding:0 6px}
   .nav button{padding:11px 0 10px;border-radius:var(--r-full)}
 }
@@ -780,6 +815,8 @@ select.input{appearance:none;cursor:pointer;padding-right:32px;
       <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>Fitness</button>
     <button data-tab="food">
       <svg viewBox="0 0 24 24"><path d="M6 3v8a3 3 0 0 0 6 0V3"/><line x1="9" y1="11" x2="9" y2="21"/><path d="M17.5 3c-1.4 2-2 4-2 6.5 0 1.6.7 2.5 2 2.5V21"/></svg>Nutrition</button>
+    <button data-tab="posture">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="4.2" r="2.2"/><path d="M12 6.6v7"/><path d="M8 9h8"/><path d="M12 13.6 9 21"/><path d="m12 13.6 3 7.4"/></svg>Posture</button>
     <button data-tab="progress">
       <svg viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="10"/></svg>Progress</button>
     <button data-tab="plan">
@@ -1022,7 +1059,8 @@ let customSessions=[...DEFAULT_SESSIONS];
 let photoCache={}, day1PhotoLabel="Before";
 let activeTab="today", animateNext=true;
 let nutriPhase="metabolic";
-let collapsed={train:false,kb:true};
+let postureRechecks=[];
+let collapsed={train:false,kb:true,pbase:true,proutine:true};
 let kbVideo=KB_VIDEO_DEFAULT, kbEditing=false;
 let kbTimer={running:false,base:0,startedAt:0};
 let kbFocus=false;   // base = ms banked while paused
@@ -1124,6 +1162,133 @@ function stats(){
 /* ═══════════════════════════════════════════════════════
    THE PLAN — one declarative definition of the 351 days.
    Edit the dates, phases, blocks and gates here; nothing
+
+/* ═══════════════════════════════════════════════════════
+   POSTURE
+   A baseline taken from video, a corrective routine keyed to the
+   training split and the shift rota, and a re-check schedule.
+   Ticks ride in the same dayState.checked map as every other task,
+   but posture adherence is scored on its own — it does not touch
+   challenge completion, the streak or the consistency figure.
+   ═══════════════════════════════════════════════════════ */
+const POSTURE_BASELINE={
+  on:"2026-10-25",
+  from:"Filmed raising both arms overhead, side-on and from behind.",
+  findings:[
+    {t:"Anterior pelvic tilt and rib flare",
+     s:"The lower back arches, the ribs flare at the front and the stomach pushes forward when the arms go up.",
+     sure:true},
+    {t:"Tight shoulders and lats",
+     s:"The arms only reach fully overhead by arching the lower back. From behind, the shoulders shrug towards the ears.",
+     sure:true},
+    {t:"Rounded shoulders",
+     s:"Likely, but not confirmed — the camera angle made it hard to judge.",
+     sure:false},
+  ],
+};
+/* when each drill is due. "daily" every day; the gym slots follow the
+   training split; "rest" follows the split's rest days; "work" follows the
+   shift rota, so it lands on day and night shifts but not days off. */
+const POSTURE_WORK=[
+  {id:"p_ribs", name:"Ribs down, glutes on", dose:"Standing cue", when:"daily",
+   cue:"Breathe out fully so the ribs drop, gently squeeze the glutes, then reach overhead without the lower back arching."},
+  {id:"p_deadbug", name:"Dead bugs", dose:"3 × 8 per side", when:"lower",
+   cue:"Lower back pressed into the floor throughout.",
+   link:"https://library.theprehabguys.com/vimeo-video/dead-bug/"},
+  {id:"p_bridge", name:"Glute bridges", dose:"3 × 12", when:"lower",
+   cue:"Two-second squeeze at the top.",
+   link:"https://www.strengthlog.com/glute-bridge/"},
+  {id:"p_hipflex", name:"Half-kneeling hip flexor stretch", dose:"30–45s per side", when:"rest",
+   cue:"Tuck the pelvis and squeeze the glute on the kneeling side.",
+   link:"https://library.theprehabguys.com/vimeo-video/half-kneeling-hip-flexor-stretch-2-2/"},
+  {id:"p_lat", name:"Lat stretch", dose:"2 × 30s", when:"rest",
+   cue:"Hands on a bench at hip height, sit the hips back and let the chest sink.",
+   link:"https://www.acefitness.org/resources/everyone/exercise-library/141/kneeling-lat-stretch-w-bench/"},
+  {id:"p_wall", name:"Wall slides", dose:"2 × 10", when:"rest",
+   cue:"Back, head and arms on the wall. Slide up and down without the lower back peeling off.",
+   link:"https://ericcressey.com/shoulder-mobility-drills-scapular-wall-slides-vs-doorway-slides/"},
+  {id:"p_face", name:"Face pulls", dose:"3 × 15", when:"upper",
+   cue:"Light cable weight.",
+   link:"https://www.strengthlog.com/face-pull/"},
+];
+/* the desk routine, for a shift. 5–6 minutes, two or three times across the day */
+const POSTURE_DESK=[
+  {id:"pd_tilt",   name:"Seated pelvic tilts",   dose:"10 slow reps", cue:"Finish in neutral."},
+  {id:"pd_hip",    name:"Standing hip flexor stretch", dose:"30s per side", cue:"At the desk."},
+  {id:"pd_glute",  name:"Glute squeezes",        dose:"10 × 5s"},
+  {id:"pd_brace",  name:"Seated ab brace",       dose:"5 × 10s"},
+  {id:"pd_chest",  name:"Seated chest opener",   dose:"3 × 20s"},
+  {id:"pd_ext",    name:"Chair-back extension",  dose:"8–10 reps"},
+  {id:"pd_angel",  name:"Seated wall-angel arms", dose:"10 reps", cue:"W to Y, ribs down."},
+  {id:"pd_chin",   name:"Chin tucks",            dose:"10 × 3s"},
+];
+const POSTURE_ALL=[...POSTURE_WORK,...POSTURE_DESK];
+const postureById=id=>POSTURE_ALL.find(x=>x.id===id)||null;
+
+/* which drills a given date asks for. Follows the session actually set for
+   the day, so a manual session switch takes the posture work with it. */
+function postureDue(d,data){
+  const out=[];
+  const sess=sessionKeyFor(d,data||cachedDay(dkey(d)));
+  const slot=sess==="upper1"||sess==="upper2"?"upper"
+            :sess==="lower1"||sess==="lower2"?"lower":"rest";
+  for(const x of POSTURE_WORK){
+    if(x.when==="daily"||x.when===slot)out.push(x);
+  }
+  if(shiftFor(d).type!=="off")out.push(...POSTURE_DESK);
+  return out;
+}
+const postureStarted=d=>midnight(d)>=parseISO(POSTURE_BASELINE.on);
+function postureCounts(d,data){
+  const due=postureDue(d,data), ch=(data&&data.checked)||{};
+  return{done:due.filter(x=>ch[x.id]).length,total:due.length};
+}
+/* adherence, scored only over posture's own days — never folded into the
+   challenge streak or consistency figure */
+function postureStats(){
+  let done=0,total=0,days=0,full=0,run=0,best=0,current=0;const flags=[];
+  const from=parseISO(POSTURE_BASELINE.on);
+  for(let i=0;;i++){
+    const d=addDays(from,i);
+    if(midnight(d)>midnight(realToday))break;
+    const c=postureCounts(d,cachedDay(dkey(d)));
+    if(!c.total)continue;
+    days++;done+=c.done;total+=c.total;
+    const all=c.done===c.total;
+    flags.push(all);
+    if(all){full++;run++;if(run>best)best=run}else run=0;
+  }
+  for(let i=flags.length-1;i>=0;i--){
+    if(flags[i])current++;
+    else if(i===flags.length-1)continue;   // today is still open
+    else break;
+  }
+  return{done,total,days,full,best,current,
+    rate:total?Math.round(done/total*100):0,
+    dayRate:days?Math.round(full/days*100):0};
+}
+
+/* ── re-checks ── */
+const RECHECK_WINDOW={from:"2026-12-06",to:"2026-12-20"};
+const FILMING=[
+  "Phone at chest height, about 3 metres away.",
+  "Stand relaxed and side-on, then raise both arms overhead.",
+  "Repeat the same from behind, and again from the front.",
+];
+function recheckDue(){
+  const t=midnight(realToday), logged=postureRechecks.map(r=>r.date);
+  const win=t>=parseISO(RECHECK_WINDOW.from)&&t<=parseISO(RECHECK_WINDOW.to);
+  const doneInWindow=logged.some(k=>k>=RECHECK_WINDOW.from&&k<=RECHECK_WINDOW.to);
+  if(win&&!doneInWindow)return{kind:"six-week",by:RECHECK_WINDOW.to,
+    why:"Six to eight weeks on from the baseline. Film it the same way and compare."};
+  const fin=dkey(TARGET);
+  if(dkey(t)===fin&&!logged.includes(fin))return{kind:"final",by:fin,
+    why:"The last day of the challenge. Film the final comparison."};
+  if(t>parseISO(RECHECK_WINDOW.to)&&!doneInWindow&&t<TARGET)return{kind:"overdue",by:RECHECK_WINDOW.to,
+    why:"The six-week window has passed without a re-check logged."};
+  return null;
+}
+
 /* ═══════════════════════════════════════════════════════
    LOGS, MEASUREMENTS AND PROGRESSION
    Set logs and measurements live in the synced document,
@@ -1233,6 +1398,7 @@ function render(){
   view.innerHTML = activeTab==="today"? viewSummary()
                  : activeTab==="fitness"? viewFitness()
                  : activeTab==="food"? nutriView()
+                 : activeTab==="posture"? postureView()
                  : activeTab==="progress"? viewProgress()
                  : activeTab==="plan"? viewPlan()
                  : viewSettings();
@@ -1988,6 +2154,132 @@ function kbStop(){
   const b=el("kbToggle");if(b){b.textContent="Resume";b.className="btn btn-accent"}
 }
 
+/* ── POSTURE ── */
+function postureView(){
+  const d=viewDate, due=postureDue(d,dayState), c=postureCounts(d,dayState);
+  const sh=shiftFor(d), sess=currentSession();
+  const pct=c.total?Math.round(c.done/c.total*100):0;
+  const work=due.filter(x=>!x.id.startsWith("pd_"));
+  const desk=due.filter(x=>x.id.startsWith("pd_"));
+  const st=postureStats();
+  const rc=recheckDue();
+
+  const row=x=>`<div class="task${dayState.checked[x.id]?" done":""}" data-id="${x.id}">
+    <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="task-txt">
+      <div class="task-t">${esc(x.name)}</div>
+      <div class="task-s">${esc([x.dose,x.cue].filter(Boolean).join(" · "))}</div>
+      ${x.link?`<a class="pl-link" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer"
+        onclick="event.stopPropagation()">Demo ↗</a>`:""}
+    </div>
+  </div>`;
+
+  return `
+  ${dateNavHtml()}
+
+  ${rc?recheckBanner(rc):""}
+
+  <section class="card">
+    <div class="card-head"><h2>Today's posture work</h2>
+      <span class="card-meta${pct===100?" on":""}" id="pMeta">${c.total?c.done+"/"+c.total:"none due"}</span></div>
+    <div class="card-body" style="padding-bottom:12px">
+      <div class="track"><div class="fill" id="pFill" style="width:${pct}%"></div></div>
+      <div class="hint" style="margin-top:10px">
+        ${sess?esc(sess.name):"Rest"} · ${sh.label}${sh.type!=="off"?" — desk routine due, two or three times across the shift":""}
+      </div>
+    </div>
+    ${work.length?`<div class="card-body flush" style="border-top:1px solid var(--line)">${work.map(row).join("")}</div>`:""}
+    ${desk.length?`<div class="card-body" style="border-top:1px solid var(--line);padding-bottom:8px">
+        <div class="mini-lab" style="margin-top:0">Desk routine · 5–6 min, 2–3 times this shift</div></div>
+      <div class="card-body flush">${desk.map(row).join("")}</div>`:""}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Adherence</h2>
+      <span class="card-meta">since ${shortD(parseISO(POSTURE_BASELINE.on))}</span></div>
+    <div class="card-body">
+      <div class="stats" style="margin:0">
+        <div class="stat${st.current>0?" hot":""}"><div class="k">Streak</div><div class="v">${st.current}<small>d</small></div></div>
+        <div class="stat"><div class="k">Full days</div><div class="v">${st.full}<small>&nbsp;of ${st.days}</small></div></div>
+        <div class="stat"><div class="k">Items done</div><div class="v">${st.rate}<small>%</small></div></div>
+        <div class="stat"><div class="k">Best run</div><div class="v">${st.best}<small>d</small></div></div>
+      </div>
+      <div class="hint">Scored on its own. Posture does not change your challenge streak, days done or
+        consistency — those still come from your training only.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    ${foldHead("pbase","The baseline",shortD(parseISO(POSTURE_BASELINE.on)),false)}
+    ${foldBody("pbase",`<div class="card-body">
+      <div class="hint" style="margin-top:0">${esc(POSTURE_BASELINE.from)}</div>
+      ${POSTURE_BASELINE.findings.map(f=>`<div class="rule">
+        <b>${esc(f.t)}${f.sure?"":' <i class="unsure">not confirmed</i>'}</b>
+        <span>${esc(f.s)}</span></div>`).join("")}
+    </div>`)}
+  </section>
+
+  <section class="card">
+    ${foldHead("proutine","The routine",POSTURE_WORK.length+" drills",false)}
+    ${foldBody("proutine",`<div class="card-body flush">
+      ${POSTURE_WORK.map(x=>`<div class="pl">
+        <div class="pl-h"><span class="pl-n">${esc(x.name)}</span>
+          <span class="pl-w">${esc(WHEN_LABEL[x.when])}</span></div>
+        <div class="pl-d">${esc(x.dose)}</div>
+        <div class="pl-c">${esc(x.cue)}</div>
+        ${x.link?`<a class="pl-link" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">Demo ↗</a>`:""}
+      </div>`).join("")}
+      <div class="pl">
+        <div class="pl-h"><span class="pl-n">Desk routine</span>
+          <span class="pl-w">Work days</span></div>
+        <div class="pl-d">5–6 min, 2–3 times per shift</div>
+        <div class="pl-c">${POSTURE_DESK.map(x=>esc(x.name)+" "+esc(x.dose)).join(" · ")}</div>
+      </div>
+    </div>`)}
+  </section>
+
+  ${recheckCard()}`;
+}
+const WHEN_LABEL={daily:"Every day",upper:"Upper gym days",lower:"Lower gym days",rest:"Rest days"};
+
+function recheckBanner(rc){
+  return `<section class="card rc-banner">
+    <div class="card-body">
+      <div class="rc-t">${rc.kind==="overdue"?"Re-check overdue":"Time to re-film"}</div>
+      <div class="rc-w">${esc(rc.why)}</div>
+      <div class="mini-lab">How to film it</div>
+      <ol class="rc-steps">${FILMING.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+      <button class="btn btn-accent btn-block" id="rcAdd" style="margin-top:14px">Log a re-check</button>
+    </div>
+  </section>`;
+}
+function recheckCard(){
+  const rows=postureRechecks.length
+    ? postureRechecks.slice().sort((a,b)=>a.date<b.date?1:-1).map((r,i)=>`
+        <div class="rc-row">
+          <div class="rc-rh"><span class="rc-d">${shortD(parseISO(r.date))} ${parseISO(r.date).getFullYear()}</span>
+            <button class="rc-del" data-rc="${esc(r.date)}" aria-label="Remove">×</button></div>
+          ${r.notes?`<div class="rc-n">${esc(r.notes)}</div>`:`<div class="rc-n empty-n">No notes</div>`}
+        </div>`).join("")
+    : `<div class="empty" style="padding:18px 0 6px"><div class="t">Nothing logged yet</div>
+       <div class="s">The baseline was ${shortD(parseISO(POSTURE_BASELINE.on))}. Re-film between
+       ${shortD(parseISO(RECHECK_WINDOW.from))} and ${shortD(parseISO(RECHECK_WINDOW.to))}, then again on the last day.</div></div>`;
+  return `<section class="card">
+    <div class="card-head"><h2>Re-checks</h2><span class="card-meta">${postureRechecks.length}</span></div>
+    <div class="card-body flush">${rows}</div>
+    <div class="card-body" style="border-top:1px solid var(--line)">
+      <div class="mini-lab" style="margin-top:0">Log one</div>
+      <div class="field"><label>Date filmed</label>
+        <input class="input" type="date" id="rcDate" value="${realKey}"></div>
+      <div class="field"><label>Notes</label>
+        <textarea class="input rc-notes" id="rcNotes" rows="3"
+          placeholder="What you saw compared with the baseline"></textarea></div>
+      <button class="btn btn-accent btn-block" id="rcSave">Save re-check</button>
+      <div class="hint">Dates and notes only — no video is stored anywhere.</div>
+    </div>
+  </section>`;
+}
+
 /* ── PROGRESS ── */
 function viewProgress(){
   const s=stats();
@@ -1997,6 +2289,24 @@ function viewProgress(){
     <div class="stat"><div class="k">Best run</div><div class="v">${s.best}<small>d</small></div></div>
     <div class="stat"><div class="k">Days done</div><div class="v">${s.done}<small>&nbsp;of ${TOTAL}</small></div></div>
     <div class="stat"><div class="k">Consistency</div><div class="v">${s.rate}<small>%</small></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Posture</h2>
+      <span class="card-meta">since ${shortD(parseISO(POSTURE_BASELINE.on))}</span></div>
+    <div class="card-body">
+      ${(()=>{const p=postureStats();return `
+        <div class="today-line"><span class="today-k">Items done</span>
+          <span class="today-v">${p.done} of ${p.total} · ${p.rate}%</span></div>
+        <div class="track" style="margin-top:4px"><div class="fill" style="width:${p.rate}%"></div></div>
+        <div class="today-line" style="margin-top:12px"><span class="today-k">Full days</span>
+          <span class="today-v">${p.full} of ${p.days}</span></div>
+        <div class="today-line"><span class="today-k">Current streak</span>
+          <span class="today-v">${p.current} day${p.current===1?"":"s"}</span></div>
+        <div class="today-line"><span class="today-k">Re-checks logged</span>
+          <span class="today-v">${postureRechecks.length}</span></div>`;})()}
+      <button class="btn btn-ghost btn-block" id="goPosture" style="margin-top:16px">Open posture</button>
+    </div>
   </section>
 
   ${measureCard()}
@@ -2376,6 +2686,7 @@ function wire(){
   }));
 
   el("goFitness")?.addEventListener("click",()=>setTab("fitness"));
+  el("goPosture")?.addEventListener("click",()=>setTab("posture"));
 
   // kettlebell circuit
   el("kbToggle")?.addEventListener("click",()=>{
@@ -2400,6 +2711,25 @@ function wire(){
     kbVideo=/^https?:\/\//i.test(v)?v:KB_VIDEO_DEFAULT;
     kbEditing=false;save("kbVideo",kbVideo);render();toast("Video link saved");
   });
+
+  // posture re-checks
+  el("rcAdd")?.addEventListener("click",()=>{
+    setTab("posture");
+    setTimeout(()=>el("rcNotes")?.focus(),60);
+  });
+  el("rcSave")?.addEventListener("click",async()=>{
+    const date=el("rcDate").value, notes=(el("rcNotes").value||"").trim();
+    if(!date){toast("Pick the date you filmed it");return}
+    postureRechecks=postureRechecks.filter(r=>r.date!==date).concat([{date,notes}]);
+    await save("postureRechecks",postureRechecks);
+    render();toast("Re-check logged");
+  });
+  document.querySelectorAll(".rc-del").forEach(b=>b.addEventListener("click",async()=>{
+    if(!confirm("Remove this re-check?"))return;
+    postureRechecks=postureRechecks.filter(r=>r.date!==b.dataset.rc);
+    await save("postureRechecks",postureRechecks);
+    render();
+  }));
 
   // nutrition
   document.querySelectorAll("[data-phase]").forEach(n=>n.addEventListener("click",()=>{
@@ -2510,6 +2840,15 @@ function refreshProgress(){
   if(t&&sess){const n=sess.items.filter(i=>dayState.checked[i.id]).length;
     t.textContent=n+"/"+sess.items.length;t.classList.toggle("on",n===sess.items.length)}
 
+  const pm=el("pMeta");
+  if(pm){
+    const pc=postureCounts(viewDate,dayState);
+    pm.textContent=pc.total?pc.done+"/"+pc.total:"none due";
+    pm.classList.toggle("on",pc.total>0&&pc.done===pc.total);
+    const pf=el("pFill");
+    if(pf)pf.style.width=(pc.total?Math.round(pc.done/pc.total*100):0)+"%";
+  }
+
   const strip=el("weekStrip");
   if(strip){strip.innerHTML=weekStripHtml();
     strip.querySelectorAll("[data-jump]").forEach(n=>{if(n.dataset.jump)n.addEventListener("click",()=>jumpTo(n.dataset.jump))})}
@@ -2577,6 +2916,7 @@ function pickSession(k){
     const keep={};
     HABITS.forEach(h=>{if(dayState.checked[h.id])keep[h.id]=true});
     KETTLEBELL.forEach(k=>{if(dayState.checked[k.id])keep[k.id]=true});
+    POSTURE_ALL.forEach(p=>{if(dayState.checked[p.id])keep[p.id]=true});
     const s=sessById(k);if(s)s.items.forEach(i=>{if(dayState.checked[i.id])keep[i.id]=true});
     dayState.checked=keep;dayState.session=k;persistDay();
   }
@@ -2718,10 +3058,10 @@ el("authGoogle").addEventListener("click",async()=>{authErr("");try{await signIn
 async function doSignOut(){
   await signOut(auth);
   _cache=null;DATA_DOC=null;dayState=blankDay();dayLog={slot:null,ex:{}};photoCache={};cyclePhotoKeys=new Set();
-  rotationStart=parseISO(ROTA_ANCHOR);trainStart=parseISO(TRAIN_ANCHOR);nutriPhase="metabolic";
+  rotationStart=parseISO(ROTA_ANCHOR);trainStart=parseISO(TRAIN_ANCHOR);nutriPhase="metabolic";postureRechecks=[];
   customSessions=[...DEFAULT_SESSIONS];
   day1PhotoLabel="Before";editingSession=null;activeTab="today";syncNav();
-  collapsed={train:false,kb:true};kbVideo=KB_VIDEO_DEFAULT;kbEditing=false;
+  collapsed={train:false,kb:true,pbase:true,proutine:true};kbVideo=KB_VIDEO_DEFAULT;kbEditing=false;
   kbTimer={running:false,base:0,startedAt:0};kbFocus=false;
   START=parseISO(DEF_START);TARGET=parseISO(DEF_TARGET);applyChallengeDates();
   el("shell").classList.add("hidden");el("navBar").classList.add("hidden");
@@ -2766,6 +3106,7 @@ onAuthStateChanged(auth,async user=>{
   // whole rotation four days out — correct it once, leave any other date alone
   rotationStart=(!rs||rs===DEF_START)?parseISO(ROTA_ANCHOR):parseISO(rs);
   const ts=await load("trainStart");if(ts)trainStart=parseISO(ts);
+  postureRechecks=(await load("postureRechecks"))||[];
   const np=await load("nutriPhase");if(np&&PHASES.some(p=>p.id===np))nutriPhase=np;
   const pix=await load("photoIndex");cyclePhotoKeys=new Set(Array.isArray(pix)?pix:[]);
   const cs=await load("customSessions");
